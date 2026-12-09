@@ -1,7 +1,13 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import { RouterView } from 'vue-router'
+import { AppHeader } from './widgets/app-header'
 </script>
 
 <template>
-  <HelloWorld />
+  <div class="app">
+    <AppHeader />
+    <main class="app__content">
+      <RouterView />
+    </main>
+  </div>
 </template>
