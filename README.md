@@ -1,5 +1,46 @@
-# Vue 3 + TypeScript + Vite
+# TV Show Explorer
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Командний SPA-застосунок Team 2 для пошуку серіалів, перегляду деталей, акторів і епізодів через TVmaze API. Проєкт створюється в межах лабораторної роботи №7 з дисципліни «Інженерія клієнтських веб-систем».
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Технології
+
+- Vue 3 + Composition API + `<script setup lang="ts">`;
+- TypeScript у strict mode;
+- Vite;
+- Vue Router;
+- Pinia;
+- PrimeVue;
+- SCSS + BEM;
+- TVmaze API.
+
+## Запуск
+
+Потрібен Node.js **22.22+**.
+
+```bash
+npm install
+npm run dev
+```
+
+## Перевірка якості
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+Перед commit Husky автоматично запускає всі перевірки.
+
+## Архітектура
+
+Проєкт використовує Feature-Sliced Design:
+
+- `app` — router, providers і глобальні стилі;
+- `pages` — сторінки маршрутів;
+- `widgets` — великі UI-блоки;
+- `features` — дії користувача;
+- `entities` — сутності предметної області;
+- `shared` — HTTP-клієнт, спільні UI-компоненти та конфігурація.
+
+Детальний розподіл відповідальності команди — у [TEAM_PLAN.md](./TEAM_PLAN.md).
