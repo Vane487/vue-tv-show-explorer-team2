@@ -6,6 +6,14 @@
   text-rendering: optimizeLegibility;
 }
 
+:root.app-dark {
+  --bg-page: #0f1422;
+  --bg-surface: #182034;
+  --text-primary: #eef2ff;
+  --text-secondary: #9aa7c2;
+  --border-subtle: #2a3654;
+}
+
 * {
   box-sizing: border-box;
 }
