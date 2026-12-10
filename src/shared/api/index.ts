@@ -1,1 +1,1 @@
-export { getJson } from './httpClient'
+export { getJson, HttpError, isHttpError } from './httpClient'
