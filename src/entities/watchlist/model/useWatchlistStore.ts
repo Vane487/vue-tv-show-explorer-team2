@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import type {
     AddToWatchlistPayload,
@@ -7,8 +7,38 @@ import type {
     WatchlistStatus,
 } from './types'
 
+const WATCHLIST_STORAGE_KEY = 'tv-explorer:watchlist:v1'
+
+function loadWatchlistFromStorage(): WatchlistItem[] {
+    try {
+        const raw = localStorage.getItem(WATCHLIST_STORAGE_KEY)
+        if (!raw) {
+            return []
+        }
+        const parsed: unknown = JSON.parse(raw)
+        if (!Array.isArray(parsed)) {
+            return []
+        }
+        return parsed as WatchlistItem[]
+    } catch {
+        return []
+    }
+}
+
 export const useWatchlistStore = defineStore('watchlist', () => {
-    const items = ref<WatchlistItem[]>([])
+    const items = ref<WatchlistItem[]>(loadWatchlistFromStorage())
+
+    watch(
+        items,
+        (nextItems) => {
+            try {
+                localStorage.setItem(WATCHLIST_STORAGE_KEY, JSON.stringify(nextItems))
+            } catch {
+                // Ignore storage quota errors
+            }
+        },
+        { deep: true },
+    )
 
     const totalCount = computed(() => items.value.length)
 
